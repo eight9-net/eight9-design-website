@@ -8,7 +8,7 @@ let app_cfg = {
     company: 'Eight9 Design Network INC',
   },
   'awcs': {
-    sender: 'alton@airworkscoolingsolutions.com',
+    sender: 'sales@airworkscoolingsolutions.com',
     title: 'AirWorks Contact Form',
     company: 'AirWorks Cooling Solutions LLC.',
   },
@@ -131,7 +131,7 @@ export const handler = async(event) => {
     return response;
   }
   catch (error) {
-    // error handling.
+    console.error('SES send failed', msg.app_key, error.name, error.message);
   }
   finally {
     // finally.

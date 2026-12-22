@@ -8,7 +8,9 @@ let app_cfg = {
     company: 'Eight9 Design Network INC',
   },
   'awcs': {
-    sender: 'sales@airworkscoolingsolutions.com',
+    // Not sent as sales@: the client's mail filter quarantines outside mail that uses their own domain.
+    sender: 'AirWorks Website <airworks-website@eight9.net>',
+    recipient: 'sales@airworkscoolingsolutions.com',
     title: 'AirWorks Contact Form',
     company: 'AirWorks Cooling Solutions LLC.',
   },
@@ -106,7 +108,7 @@ export const handler = async(event) => {
 
   const command = new SendEmailCommand({
     Destination: {
-      ToAddresses: [cfg.sender],
+      ToAddresses: [cfg.recipient || cfg.sender],
     },
     Message: {
       Body: {
